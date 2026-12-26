@@ -1,0 +1,117 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+% ---- helpers ----
+\newcommand{\entry}[4]{%
+  \vspace{-2pt}\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-7pt}}
+\newcommand{\award}[2]{%
+  \item\small
+  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    #1 & \normalsize #2 \\
+  \end{tabular*}\vspace{-7pt}}
+\newcommand{\workstream}[2]{%
+  \item[]\hspace{0.15in}%
+  \begin{tabular*}{0.95\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{\small #1} & #2 \\
+  \end{tabular*}\vspace{-7pt}}
+\newcommand{\point}[1]{\item\small{#1\vspace{-2pt}}}
+\newenvironment{entries}{\begin{itemize}[leftmargin=0.15in, label={}]}{\end{itemize}}
+\newenvironment{points}{\begin{itemize}[leftmargin=0.33in, label=$-$]}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Huge Dinh Dai Vu} \\ \vspace{1pt}
+  \small (+84) 818 916 621 $|$ \href{mailto:dinhdaivu1109@gmail.com}{dinhdaivu1109@gmail.com} $|$
+  \href{https://linkedin.com/in/ddaivu}{LinkedIn} $|$
+  \href{https://github.com/RainyinSaiGon}{GitHub}
+\end{center}
+
+\section{Education}
+\begin{entries}
+  \entry{VNUHCM -- University of Science}{Ho Chi Minh City, Vietnam}
+    {Bachelor of Information Technology --- \textnormal{\textbf{GPA: 3.6/4.0}}}{Sep. 2023 -- Aug. 2027}
+\end{entries}
+
+\section{Certifications \& Awards}
+\begin{entries}
+  \award{\textbf{ICPC Vietnam Provincial Programming Contest} $|$ \emph{Provincial Qualifier}}{Oct. 2024}
+  \award{\textbf{HCMUS-CTF 2024} $|$ \emph{Consolation Prize}}{Oct. 2024}
+  \award{\textbf{IELTS}: 6.0}{Mar. 2023}
+\end{entries}
+
+\section{Experience}
+\begin{entries}
+  \entry{Software Engineer Intern}{Aug. 2026 -- Current}{Grab}{Ho Chi Minh City, Vietnam}
+  \workstream{Closed Mex Experience}{Sep. 2026 -- Current}
+  \begin{points}
+    \point{Implemented two mobile tickets for the Closed MEX Experience workstream, delivering Order for later shimmer and Basket CTA.}
+  \end{points}
+
+  \entry{Software Engineer Intern}{Jan. 2026 -- Jun. 2026}{i-stech}{Ho Chi Minh City, Vietnam}
+  \workstream{Social Analytics Platform}{Apr. 2026 -- Jun. 2026}
+  \begin{points}
+    \point{Built an analytics dashboard using \textbf{React} and \textbf{Chart.js}, reducing chart loading and rendering time by \textbf{60\%} through client-side rendering and data-processing optimizations across a dataset containing over \textbf{28 million rows}}
+    \point{Reduced CSV export time by \textbf{70\%} (13s to 4s) for exports sourced from a \textbf{42-million-row PostgreSQL table} using LRU caching and proactive cache warming, avoiding repeated database queries for identical export requests}
+  \end{points}
+  \workstream{Project Execution Platform (PEP)}{Jan. 2026 -- May 2026}
+  \begin{points}
+    \point{Built refund workflows for \textbf{Stripe and bank-transfer} payments using \textbf{idempotency keys} and \textbf{optimistic locking} to prevent duplicate processing under concurrent requests while correctly updating customer balances and pending invoices}
+    \point{Automated the billing lifecycle through background jobs for contract-expiration checks, \textbf{Stripe webhook} processing, and database reconciliation, eliminating over \textbf{10 hours per week} of manual tracking and data entry}
+  \end{points}
+\end{entries}
+
+\section{Projects}
+\begin{entries}
+  \entry{Authlyn}{Apr. 2026 -- Jun. 2026}{Personal Project}{\href{https://github.com/RainyinSaiGon/Authlyn}{\textbf{GitHub}}}
+  \begin{points}
+    \point{\textbf{Technologies}: Spring Boot 4.0, Spring Security, React, PostgreSQL, Redis}
+    \point{Fixed a concurrent refresh-token race condition using \textbf{pessimistic locking}, preventing reuse-detection bypass under parallel requests}
+    \point{Built a \textbf{Redis-backed login rate limiter} that allows 10 attempts per 15 minutes for each client, with counts kept in Redis so the limit holds across all application instances}
+  \end{points}
+
+  \entry{Multi-Account Linker}{Aug. 2026}{Personal Project $|$ Go, JSONL, standard library}{Completed}
+  \begin{points}
+    \point{Built deterministic batch clustering and monotonic streaming assignments over account evidence, using a shared Go engine and JSONL interfaces.}
+    \point{On the provided \textbf{100-account labeled sample}, measured \textbf{100\% pair precision}, \textbf{81.3\% pair recall} (89.7\% F1), recovered both fraud rings (2/2), and recorded zero verified-distinct violations.}
+  \end{points}
+\end{entries}
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}{: Java, Go, Python} \\
+    \textbf{Frameworks}{: Spring Boot, Spring Security, Next.js, React, Angular, FastAPI} \\
+    \textbf{Databases}{: PostgreSQL, Redis} \\
+    \textbf{Cloud \& DevOps}{: Docker, GitHub Actions, Railway} \\
+    \textbf{Technologies}{: REST APIs, JWT, OAuth2, Stripe, Supabase, k6}
+  }}
+\end{itemize}
+
+\end{document}
