@@ -24,9 +24,9 @@
             <div
                 class="flex flex-col rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm bg-white dark:bg-gray-900 transition-shadow hover:shadow-md">
                 {{if .Image}}
-                <img class="w-full h-48 object-cover" src="{{.Image}}" alt="{{.Title}}">
+                <img loading="lazy" class="w-full aspect-video object-cover" src="{{.Image}}" alt="{{.Title}}">
                 {{else}}
-                <div class="w-full h-48 section-alt"></div>
+                <div class="w-full aspect-video section-alt"></div>
                 {{end}}
                 <div class="flex flex-col flex-1 p-5">
                     <h2 class="font-bold text-lg mb-2 text-gray-900 dark:text-white">{{.Title}}</h2>
