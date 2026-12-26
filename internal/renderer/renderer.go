@@ -193,7 +193,7 @@ func (r *Renderer) GenerateRSS(posts []model.Post) error {
 		Channel: Channel{
 			Title:       "RainyinSaiGon",
 			Link:        siteURL,
-			Description: "Software engineering, cloud, and explainable AI — by RainyinSaiGon",
+			Description: "Software engineering, mobile, and cloud — by RainyinSaiGon",
 			Language:    "en",
 			Items:       items,
 		},
