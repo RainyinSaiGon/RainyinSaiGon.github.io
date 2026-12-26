@@ -1,5 +1,5 @@
-title: GoBooker (in progress)
-description: A concert booking app, still being built. Accounts, sign-in, user management, and a basic concert API are in place, backed by a three-node CockroachDB cluster. Technologies: Go, Next.js, CockroachDB, Docker.
+title: GoBooker
+description: A concert booking app where people pick a seat on a map, book it, and can cancel. The database allows only one active booking per seat, so two people can never book the same one; a test with 40 simultaneous requests confirms it. Technologies: Go, Next.js, CockroachDB, Docker.
 image: /images/projects/gobooker.webp
 code: https://github.com/RainyinSaiGon/GoBooker
 demo:
