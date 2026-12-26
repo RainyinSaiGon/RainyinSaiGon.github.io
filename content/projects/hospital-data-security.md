@@ -1,7 +1,7 @@
 title: Hospital Data Security System
-description: A secure hospital database built on Oracle with Role-Based Access Control (RBAC) across 10+ user roles and Oracle Label Security (OLS) for strict patient data compartmentalization. Technologies: Oracle Database, .NET, Oracle Label Security.
+description: A team course project: a secure hospital database built on Oracle with Role-Based Access Control (RBAC) across 4 user roles (coordinator, doctor, technician, patient) and Oracle Label Security (OLS) for strict patient data compartmentalization. Technologies: Oracle Database, .NET, Oracle Label Security.
 image:
-code: https://github.com/RainyinSaiGon
+code: https://github.com/dinhdaivu/CSC12001_Data-Security-in-Information-Systems
 demo:
-featured: true
+featured: false
 ---

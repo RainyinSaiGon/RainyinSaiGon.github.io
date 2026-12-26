@@ -3,5 +3,5 @@ description: Full-stack project management platform built with FastAPI, Next.js,
 image:
 code:
 demo:
-featured: true
+featured: false
 ---
