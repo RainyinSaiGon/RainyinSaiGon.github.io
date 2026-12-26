@@ -68,10 +68,15 @@
 
 \section{Experience}
 \begin{entries}
-  \entry{Software Engineer Intern}{Aug. 2026 -- Current}{Grab}{Ho Chi Minh City, Vietnam}
-  \workstream{Closed Mex Experience}{Sep. 2026 -- Current}
+  \entry{Intern, StarCamp Program}{Nov. 2026 -- Current}{NAB Vietnam}{}
   \begin{points}
-    \point{Implemented two mobile tickets for the Closed MEX Experience workstream, delivering Order for later shimmer and Basket CTA.}
+    \point{Building login and authentication features for mobile apps with \textbf{Kotlin} and \textbf{React Native}}
+  \end{points}
+
+  \entry{Software Engineer Intern}{Aug. 2026 -- Nov. 2026}{Grab}{Ho Chi Minh City, Vietnam}
+  \workstream{Closed Mex Experience}{Sep. 2026 -- Nov. 2026}
+  \begin{points}
+    \point{Implemented two mobile tickets: the ``Order for later'' shimmer and the Basket CTA}
   \end{points}
 
   \entry{Software Engineer Intern}{Jan. 2026 -- Jun. 2026}{i-stech}{Ho Chi Minh City, Vietnam}
@@ -82,7 +87,7 @@
   \end{points}
   \workstream{Project Execution Platform (PEP)}{Jan. 2026 -- Jun. 2026}
   \begin{points}
-    \point{Built refund workflows for \textbf{Stripe and bank-transfer} payments using \textbf{idempotency keys} and \textbf{optimistic locking} to prevent duplicate processing under concurrent requests while correctly updating customer balances and pending invoices}
+    \point{Built refund workflows for \textbf{Stripe and bank-transfer} payments using \textbf{idempotency keys} and \textbf{optimistic locking} to prevent duplicate processing while updating customer balances and pending invoices}
     \point{Automated the billing lifecycle through background jobs for contract-expiration checks, \textbf{Stripe webhook} processing, and database reconciliation, eliminating over \textbf{10 hours per week} of manual tracking and data entry}
   \end{points}
 \end{entries}
@@ -92,7 +97,7 @@
   \entry{Authlyn}{Apr. 2026 -- Jun. 2026}{Personal Project}{\href{https://github.com/RainyinSaiGon/Authlyn}{\textbf{GitHub}}}
   \begin{points}
     \point{\textbf{Technologies}: Spring Boot 4.0, Spring Security, React, PostgreSQL, Redis}
-    \point{Fixed a concurrent refresh-token race condition using \textbf{pessimistic locking}, preventing reuse-detection bypass under parallel requests}
+    \point{Fixed a refresh-token race condition with \textbf{pessimistic locking}, so parallel requests can't bypass reuse detection}
     \point{Built a \textbf{Redis-backed login rate limiter} that allows 10 attempts per 15 minutes for each client, with counts kept in Redis so the limit holds across all application instances}
   \end{points}
 
