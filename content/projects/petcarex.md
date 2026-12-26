@@ -1,5 +1,5 @@
 title: PetCareX
-description: A management system for veterinary clinics with several branches, covering appointments, medical records, inventory, and sales, with separate portals for customers, doctors, and staff. Technologies: NestJS, Angular, TypeScript, SQL Server.
+description: A team project: a management system for veterinary clinics with several branches, covering appointments, medical records, inventory, and sales, with separate portals for customers, doctors, and staff. Technologies: NestJS, Angular, TypeScript, SQL Server.
 image:
 code: https://github.com/dinhdaivu/PetCareX
 demo:
