@@ -1,5 +1,5 @@
 title: Authlyn (in progress)
-description: An identity and access management platform, still being built. The foundations so far include refresh-token rotation that is safe under concurrent requests and a Redis-backed login rate limit shared across instances. Technologies: Spring Boot, React, PostgreSQL, Redis.
+description: An identity platform, still being built. Other apps can use it to sign users in through OpenID Connect. It also has two-step sign-in, scoped API keys, signed webhooks, and an admin console with an audit log. Not hosted yet. Technologies: Spring Boot, React, PostgreSQL, Redis.
 image: /images/projects/authlyn.webp
 code: https://github.com/RainyinSaiGon/Authlyn
 demo:
