@@ -7,7 +7,7 @@
     <meta property="og:title" content="Đinh Đại Vũ — RainyinSaiGon">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rainyinsaigon.github.io/">
-    <meta property="og:image" content="https://rainyinsaigon.github.io/images/saigon.webp">
+    <meta property="og:image" content="https://rainyinsaigon.github.io/images/avatar.jpg">
 </head>
 <body>
     {{template "nav-inner" .}}
@@ -22,9 +22,20 @@
                     <a class="cta" href="/CV__DinhDaiVu.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">{{template "external"}}</span></a>
                 </div>
             </div>
-            <figure class="city">
-                <img src="/images/saigon.webp" width="1536" height="1024" alt="Pixel art of a cat beside a laptop overlooking the Saigon skyline on a rainy evening" fetchpriority="high">
-                <figcaption>Saigon, Vietnam <time id="clock"></time></figcaption>
+            <figure class="terminal">
+                <figcaption>
+                    <span class="window-dots" aria-hidden="true"></span>
+                    rainyinsaigon@vnu-hcm:~
+                    <time id="clock" title="Saigon, Vietnam"></time>
+                </figcaption>
+                <dl>
+                    <dt>whoami</dt>
+                    <dd><strong>Đinh Đại Vũ</strong><br>IT Student (Year 4) · VNU-HCM</dd>
+                    <dt>cat stack.txt</dt>
+                    <dd class="term-stack">Kotlin · Python · TypeScript · Java · Go</dd>
+                    <dt>cat focus.txt</dt>
+                    <dd class="term-focus">Android · Backend · Databases</dd>
+                </dl>
             </figure>
         </section>
         {{if .Projects}}

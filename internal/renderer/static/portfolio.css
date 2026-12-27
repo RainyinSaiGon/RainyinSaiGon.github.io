@@ -92,28 +92,70 @@ main h1, .section-title h2,.project-card h2,.story h2,.empty-projects h2 {
 .cta:hover { border-color:var(--accent); color:var(--accent) }
 .primary { color:white; background:#1b56cf; border-color:#1b56cf }
 .primary:hover { background:#1143aa; color:#fff }
-.city { position:relative }
-.city img {
-    width:100%;
-    border-radius:22px;
-    box-shadow:0 22px 44px -21px #19398278;
+.terminal {
+    container-type:inline-size;
+    min-width:0;
+    overflow:hidden;
+    border-radius:16px;
+    background:#0f172a;
+    color:#e2e8f0;
+    font-family:"Cascadia Code","JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    box-shadow:0 0 0 1px var(--line),0 22px 44px -21px #10214270;
 }
-.city figcaption {
-    position:absolute;
-    bottom:16px;
-    left:16px;
-    background:#0a1739df;
-    color:#fff;
+.terminal figcaption {
     display:flex;
     align-items:center;
-    gap:9px;
-    padding:7px 12px;
-    font:500 .78rem/1.5 "Inter Variable",sans-serif;
-    border:1px solid #ffffff38;
-    border-radius:10px;
+    gap:18px;
+    padding:14px 4%;
+    background:#1e293b;
+    color:#b5c3d8;
+    font-size:clamp(.72rem,3.2cqi,.84rem);
 }
-.city figcaption::before { content:""; width:7px; height:7px; background:#89ebb7; border-radius:100% }
-.city time { font-variant-numeric:tabular-nums; color:#d3e1ff }
+.window-dots {
+    width:.85em;
+    height:.85em;
+    margin-right:2.6em;
+    background:#ff5f57;
+    border-radius:50%;
+    box-shadow:1.3em 0 #febc2e,2.6em 0 #28c840;
+}
+.terminal time { margin-left:auto }
+.terminal time:not(:empty)::before { content:"Saigon " }
+.terminal dl { padding:4% 5%; font-size:clamp(.85rem,3.7cqi,1.06rem); line-height:1.65 }
+.terminal dt { width:fit-content }
+.terminal dt::before { content:"$ "; color:#58adff }
+.terminal dd { color:#abbcd3; text-wrap:balance }
+.terminal strong { color:#67e8f9; font-weight:500 }
+.terminal .term-stack { color:#4ade80 }
+.terminal .term-focus { color:#facc15 }
+.terminal dd + dt { margin-top:1em }
+.terminal dl::after {
+    content:"";
+    display:block;
+    margin-top:.85em;
+    width:.56em;
+    height:1.1em;
+    background:#58adff;
+}
+@container (max-width:370px) {
+    .terminal dl { padding-inline:4%; letter-spacing:-.025em }
+    .terminal figcaption { gap:10px }
+}
+@container (max-width:330px) {
+    .terminal time:not(:empty)::before { content:none }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .terminal dt { animation:type-command .45s steps(15) backwards }
+    .terminal dt:first-child { animation-duration:.25s; animation-timing-function:steps(8) }
+    .terminal dd { animation:term-show .12s .28s backwards }
+    .terminal dt:nth-of-type(2) { animation-delay:.65s }
+    .terminal dd:nth-of-type(2) { animation-delay:1.12s }
+    .terminal dt:nth-of-type(3) { animation-delay:1.5s }
+    .terminal dd:nth-of-type(3) { animation-delay:1.97s }
+    .terminal dl::after { animation:term-show .9s steps(2,jump-none) 2.1s 3 backwards }
+    @keyframes type-command { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+    @keyframes term-show { from { opacity:0 } to { opacity:1 } }
+}
 .collection { border-top:1px solid var(--line); padding-top:38px }
 .collection + .collection { margin-top:64px }
 .section-title,.metadata,.page-head,.project-tools { justify-content:space-between; gap:12px }
@@ -217,7 +259,6 @@ main .text-gray-400,main .text-gray-500,.dark main .dark\:text-gray-500 { color:
     .story h2:not(:first-child) { margin-top:28px }
     .card-copy { padding:14px 16px 19px }
     .project-card h2 { font-size:1.35rem }
-    .city figcaption { font-size:.72rem; left:10px; bottom:10px; padding:5px 9px }
     .project-intro { padding-top:14px }
     .project-tools { margin-bottom:14px }
     .stack { margin-top:15px }
