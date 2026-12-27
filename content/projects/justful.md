@@ -1,7 +1,16 @@
 title: Justful
-description: A team entry for the Grab the Future Hackathon: an app that helps older people in Vietnam spot scams in messages, photos, and contracts, and explains the risk in plain Vietnamese. My work included the SMS scam detection. Technologies: Flutter, FastAPI, Gemini.
+summary: Help a family member spot a suspicious message and decide what to do next.
+category: Mobile
+stack: Flutter, FastAPI, Gemini
 image: /images/projects/justful.webp
 code: https://github.com/ShayNeeo/grab-the-future-hackathon
 demo:
 featured: false
 ---
+## A warning in plain Vietnamese
+
+Our Grab the Future Hackathon entry helps older adults check suspicious messages, photos and contracts. The app explains the risk in Vietnamese and offers practical next steps.
+
+## My contribution
+
+I worked on SMS scam detection, one of the paths from an incoming message to a risk assessment.

@@ -6,24 +6,6 @@ html { scroll-behavior: smooth; }
 /* Disable transitions on page load to prevent flash */
 .no-transition * { transition: none !important; }
 
-/* ── Hero background ─────────────────────────────────────────── */
-.hero-bg {
-    background: linear-gradient(135deg, #ddeeff 0%, #c8e4ff 60%, #b8d4f0 100%);
-}
-.dark .hero-bg {
-    background: linear-gradient(135deg, #0a0f1a 0%, #0d1f35 55%, #0a1628 100%);
-}
-
-/* ── Alternate section (light blue panel in home) ────────────── */
-.section-alt { background: #f0f7ff; }
-.dark .section-alt { background: #111827; }
-
-/* Wave SVG fill adapts to section-alt */
-.wave-to-alt   { fill: #f0f7ff; }
-.wave-from-alt { fill: #f0f7ff; }
-.dark .wave-to-alt   { fill: #111827; }
-.dark .wave-from-alt { fill: #111827; }
-
 /* ── Tag pills ───────────────────────────────────────────────── */
 .tag-pill {
     display: inline-block;

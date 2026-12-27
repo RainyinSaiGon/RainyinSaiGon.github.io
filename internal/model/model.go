@@ -43,11 +43,25 @@ type Series struct {
 type Project struct {
 	Title       string
 	Slug        string
+	Category    string
+	Stack       []string
+	Summary     string
+	Content     template.HTML
+	Status      string
+	Prototype   bool
 	Description string
 	Image       string
 	CodeURL     string
 	DemoURL     string
 	Featured    bool
+}
+
+func (p Project) LiveDemo() bool {
+	return p.DemoURL != "" && !p.Prototype
+}
+
+func (p Project) URLPath() string {
+	return "/works/" + p.Slug + "/"
 }
 
 // HomeData holds the data passed to the home page template.
@@ -65,6 +79,7 @@ type PostPageData struct {
 
 // SearchEntry is a lightweight record written into search.json for browser-side search.
 type SearchEntry struct {
+	Kind        string   `json:"kind"`
 	Title       string   `json:"title"`
 	Slug        string   `json:"slug"`
 	URL         string   `json:"url"`

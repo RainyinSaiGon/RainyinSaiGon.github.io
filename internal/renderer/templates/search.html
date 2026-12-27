@@ -3,7 +3,7 @@
 <head>
     {{template "head" .}}
     <title>Search — RainyinSaiGon</title>
-    <meta name="description" content="Search blog posts on RainyinSaiGon.">
+    <meta name="description" content="Search projects and posts on RainyinSaiGon.">
     <meta property="og:title" content="Search — RainyinSaiGon">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rainyinsaigon.github.io/search/">
@@ -23,9 +23,9 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </div>
                 <input
-                    id="search-input"
+                    id="search-input" aria-label="Search projects and posts"
                     type="text"
-                    placeholder="Search posts…"
+                    placeholder="Search projects and posts…"
                     autocomplete="off"
                     spellcheck="false"
                     class="w-full pl-11 pr-20 py-3.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-500 shadow-sm focus:outline-none focus:border-blue-400 dark:focus:border-blue-500 focus:shadow-md text-base transition-shadow"
@@ -39,14 +39,14 @@
             <p class="text-xs text-gray-400 dark:text-gray-500 mb-10 pl-1">Press <kbd class="font-mono text-xs bg-gray-100 dark:bg-gray-800 rounded px-1">/</kbd> to focus · <kbd class="font-mono text-xs bg-gray-100 dark:bg-gray-800 rounded px-1">Esc</kbd> to clear</p>
 
             <!-- Status bar: result count or loading -->
-            <div id="search-status" class="hidden mb-6 text-sm font-medium text-gray-500 dark:text-gray-400"></div>
+            <div id="search-status" role="status" class="hidden mb-6 text-sm font-medium text-gray-500 dark:text-gray-400"></div>
 
             <!-- Results -->
             <div id="search-results"></div>
 
             <!-- Hint: shown before typing -->
             <div id="search-hint">
-                <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Start typing to search across all posts by title, tag, or description.</p>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Start typing to search across projects and posts by title, tag, or description.</p>
                 <div id="tag-suggestions" class="flex flex-wrap gap-2"></div>
             </div>
 
@@ -80,7 +80,7 @@
         const tagSuggest = document.getElementById('tag-suggestions');
 
         let fuse = null;
-        let allData = [];
+        let allData = null;
 
         // Hide shortcut badge when user is typing
         input.addEventListener('focus', () => shortcut.style.opacity = '0');
@@ -113,7 +113,7 @@
                 loadingEl.classList.add('hidden');
                 hint.classList.remove('hidden');
 
-                fuse = new Fuse(data, {
+                if (window.Fuse) fuse = new Fuse(data, {
                     keys: [
                         { name: 'title',       weight: 0.55 },
                         { name: 'description', weight: 0.30 },
@@ -167,13 +167,16 @@
 
             hint.classList.add('hidden');
 
-            if (!fuse) return; // still loading
+            if (!allData) return; // still loading
 
-            const hits = fuse.search(q, { limit: 20 });
+            const hits = fuse ? fuse.search(q, { limit: 20 }) : allData
+                .filter(item => [item.title, item.description, ...(item.tags || [])]
+                    .join(' ').toLowerCase().includes(q.toLowerCase()))
+                .map(item => ({ item }));
 
             if (hits.length === 0) {
                 emptyEl.classList.remove('hidden');
-                emptyMsg.textContent = 'No posts matching "' + q + '". Try a different keyword or browse by tag.';
+                emptyMsg.textContent = 'No results matching "' + q + '". Try a different keyword or browse by tag.';
                 return;
             }
 
@@ -190,7 +193,7 @@
                         '<a class="text-gray-900 dark:text-gray-100 group-hover:text-blue dark:group-hover:text-blue-light transition-colors" style="text-decoration:none" href="' + item.url + '">' + escapeHTML(item.title) + '</a>' +
                     '</h2>' +
                     '<p class="text-sm text-gray-400 mb-2">' +
-                        escapeHTML(item.date) + ' &middot; ' + item.readTime + ' ' + (item.readTime === 1 ? 'minute' : 'minutes') + ' read' +
+                        (item.kind === 'Project' ? 'Project' : escapeHTML(item.date) + ' &middot; ' + item.readTime + ' min read') +
                     '</p>' +
                     (item.tags && item.tags.length
                         ? '<div class="flex flex-wrap gap-1.5 mb-3">' +
@@ -198,7 +201,7 @@
                           '</div>'
                         : '') +
                     '<p class="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">' + escapeHTML(item.description) + '</p>' +
-                    '<a class="inline-block mt-3 text-sm font-semibold transition-opacity hover:opacity-70" style="color:#1a6eb5" href="' + item.url + '">Read more \u2192</a>';
+                    '<a class="inline-block mt-3 text-sm font-semibold transition-opacity hover:opacity-70" style="color:#1a6eb5" href="' + item.url + '">' + (item.kind === 'Project' ? 'View project' : 'Read more') + ' →</a>';
                 results.appendChild(el);
             });
         }

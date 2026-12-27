@@ -116,7 +116,21 @@ func (r *Renderer) RenderPost(posts []model.Post, idx int) error {
 
 // RenderWorks renders the /works page.
 func (r *Renderer) RenderWorks(projects []model.Project) error {
-	data := struct{ Projects []model.Project }{Projects: projects}
+	var categories []string
+	seen := make(map[string]bool)
+	for _, p := range projects {
+		if !seen[p.Category] {
+			seen[p.Category] = true
+			categories = append(categories, p.Category)
+		}
+		if err := r.write(filepath.Join(r.outputDir, "works", p.Slug, "index.html"), "project", p); err != nil {
+			return fmt.Errorf("rendering project %s: %w", p.Slug, err)
+		}
+	}
+	data := struct {
+		Projects   []model.Project
+		Categories []string
+	}{projects, categories}
 	return r.write(filepath.Join(r.outputDir, "works", "index.html"), "works", data)
 }
 
@@ -136,10 +150,11 @@ func (r *Renderer) RenderSearch() error {
 }
 
 // GenerateSearchJSON writes docs/search.json for browser-side Fuse.js search.
-func (r *Renderer) GenerateSearchJSON(posts []model.Post) error {
+func (r *Renderer) GenerateSearchJSON(posts []model.Post, projects []model.Project) error {
 	entries := make([]model.SearchEntry, len(posts))
 	for i, p := range posts {
 		entries[i] = model.SearchEntry{
+			Kind:        "Post",
 			Title:       p.Title,
 			Slug:        p.Slug,
 			URL:         p.URLPath(),
@@ -148,6 +163,12 @@ func (r *Renderer) GenerateSearchJSON(posts []model.Post) error {
 			Tags:        p.Tags,
 			ReadTime:    p.ReadTime,
 		}
+	}
+	for _, p := range projects {
+		entries = append(entries, model.SearchEntry{
+			Kind: "Project", Title: p.Title, Slug: p.Slug, URL: p.URLPath(),
+			Description: p.Summary, Tags: append([]string{p.Category}, p.Stack...),
+		})
 	}
 	b, err := json.MarshalIndent(entries, "", "  ")
 	if err != nil {
@@ -238,6 +259,9 @@ func (r *Renderer) GenerateSitemap(posts []model.Post, projects []model.Project)
 		})
 	}
 
+	for _, p := range projects {
+		urls = append(urls, URL{Loc: siteURL + p.URLPath(), ChangeFreq: "monthly", Priority: "0.7"})
+	}
 	set := URLSet{
 		XMLNS: "http://www.sitemaps.org/schemas/sitemap/0.9",
 		URLs:  urls,

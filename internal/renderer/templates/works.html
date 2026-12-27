@@ -1,70 +1,71 @@
-{{define "works"}}
-<!DOCTYPE html>
+{{define "works"}}<!doctype html>
 <html lang="en">
-
 <head>
     {{template "head" .}}
-    <title>Works — RainyinSaiGon</title>
-    <meta name="description" content="Projects and open-source work by RainyinSaiGon.">
-    <meta property="og:title" content="Works — RainyinSaiGon">
-    <meta property="og:description" content="Projects and open-source work by RainyinSaiGon.">
+    <title>Projects — RainyinSaiGon</title>
+    <meta name="description" content="Software projects by Đinh Đại Vũ, from mobile apps to data platforms.">
+    <meta property="og:title" content="Projects — RainyinSaiGon">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rainyinsaigon.github.io/works/">
 </head>
-
-<body class="font-sans text-gray-900 bg-white dark:bg-gray-950 dark:text-gray-100">
+<body>
     {{template "nav-inner" .}}
-
-    <main class="max-w-5xl mx-auto px-10 py-14">
-        <h1 class="text-4xl font-extrabold mb-10 text-gray-900 dark:text-white">Works</h1>
-        {{if .Projects}}
-        <div
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 {{if eq (len .Projects) 1}}flex justify-center grid-cols-1 sm:grid-cols-1 lg:grid-cols-1{{end}}">
-            {{range .Projects}}
-            <div
-                class="flex flex-col rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm bg-white dark:bg-gray-900 transition-shadow hover:shadow-md">
-                {{if .Image}}
-                <img loading="lazy" class="w-full aspect-video object-cover" src="{{.Image}}" alt="{{.Title}}">
-                {{else}}
-                <div class="w-full aspect-video section-alt"></div>
-                {{end}}
-                <div class="flex flex-col flex-1 p-5">
-                    <h2 class="font-bold text-lg mb-2 text-gray-900 dark:text-white">{{.Title}}</h2>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed flex-1">{{.Description}}</p>
-                    <div class="flex gap-3 mt-4">
-                        {{if .CodeURL}}<a
-                            class="inline-flex items-center gap-1.5 text-xs font-semibold rounded-md px-3 py-1.5 border transition-colors hover:opacity-80"
-                            style="color:#1a6eb5;border-color:#1a6eb5" href="{{.CodeURL}}" target="_blank"
-                            rel="noopener">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                            </svg>
-                            Code
-                        </a>{{end}}
-                        {{if .DemoURL}}<a
-                            class="inline-flex items-center gap-1.5 text-xs font-semibold rounded-md px-3 py-1.5 border transition-colors hover:opacity-80"
-                            style="color:#1a6eb5;border-color:#1a6eb5" href="{{.DemoURL}}" target="_blank"
-                            rel="noopener">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                <polyline points="15 3 21 3 21 9" />
-                                <line x1="10" y1="14" x2="21" y2="3" />
-                            </svg>
-                            Demo
-                        </a>{{end}}
-                    </div>
-                </div>
-            </div>
-            {{end}}
+    <main class="container-wide" id="projects">
+        <div class="page-head">
+            <h1>Projects</h1>
+            <input type="search" id="find" placeholder="Search projects or technology" aria-label="Search projects or technology" hidden>
         </div>
-        {{else}}
-        <p class="text-gray-400">No projects yet. Check back soon!</p>
-        {{end}}
+        {{if .Projects}}
+        <div class="project-tools" hidden>
+            <div class="categories" role="group" aria-label="Filter projects">
+                <button value="">All</button>
+                <button value="live">Live demos</button>
+                {{range .Categories}}<button value="{{.}}">{{.}}</button>{{end}}
+            </div>
+            <span id="result-count" role="status"></span>
+        </div>
+        <div class="project-grid">{{range .Projects}}{{template "project-card" .}}{{end}}</div>
+        <div class="empty-projects" hidden>
+            <h2>No matching projects</h2>
+            <button id="clear" class="cta">Clear filters</button>
+        </div>
+        {{else}}<p>No projects yet.</p>{{end}}
     </main>
-
     {{template "footer" .}}
 </body>
+</html>{{end}}
 
+{{define "project"}}<!doctype html>
+<html lang="en">
+<head>
+    {{template "head" .}}
+    <title>{{.Title}} — RainyinSaiGon</title>
+    <meta name="description" content="{{.Summary}}">
+    <meta property="og:title" content="{{.Title}}">
+    <meta property="og:url" content="https://rainyinsaigon.github.io{{.URLPath}}">
+    {{if .Image}}<meta property="og:image" content="https://rainyinsaigon.github.io{{.Image}}">{{end}}
+</head>
+<body>
+    {{template "nav-inner" .}}
+    <main class="container-wide detail">
+        <a class="return-link" href="/works/">← All projects</a>
+        <div class="project-intro">
+            <div>
+                <div class="eyebrow">{{.Category}}{{if .Status}} · {{.Status}}{{end}}</div>
+                <h1>{{.Title}}</h1>
+                <p>{{.Summary}}</p>
+                <ul class="stack" aria-label="Technologies">{{range .Stack}}<li>{{.}}</li>{{end}}</ul>
+                {{if or .DemoURL .CodeURL}}
+                <div class="ctas">
+                    {{if .DemoURL}}<a class="cta primary" href="{{.DemoURL}}" target="_blank" rel="noopener">{{if .Prototype}}Figma prototype{{else}}Try live demo{{end}} {{template "external"}}</a>{{end}}
+                    {{if .CodeURL}}<a class="cta" href="{{.CodeURL}}" target="_blank" rel="noopener">View code {{template "external"}}</a>{{end}}
+                </div>
+                {{end}}
+            </div>
+            {{if .Image}}<a class="detail-image" href="{{.Image}}" aria-label="Open full-size preview of {{.Title}}"><img src="{{.Image}}" alt="{{.Title}} preview"></a>{{end}}
+        </div>
+        {{if .Content}}<div class="story">{{.Content}}</div>{{end}}
+    </main>
+    {{template "footer" .}}
+</body>
 </html>{{end}}
