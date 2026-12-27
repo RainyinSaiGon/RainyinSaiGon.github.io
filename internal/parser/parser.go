@@ -165,11 +165,13 @@ func parsePost(path, slug, raw string) model.Post {
 	return post
 }
 
-// parseProject parses a project markdown file (no body content, only frontmatter).
+// parseProject parses a project markdown file with optional case study text below the header.
 func parseProject(slug, raw string) model.Project {
 	project := model.Project{Slug: slug}
+	header, body, _ := strings.Cut(strings.ReplaceAll(raw, "\r\n", "\n"), "\n---")
+	project.Content = template.HTML(markdownToHTML(strings.TrimSpace(body)))
 
-	for _, line := range strings.Split(raw, "\n") {
+	for _, line := range strings.Split(header, "\n") {
 		key, val, ok := strings.Cut(line, ":")
 		if !ok {
 			continue
@@ -182,6 +184,20 @@ func parseProject(slug, raw string) model.Project {
 			project.Title = val
 		case "description":
 			project.Description = val
+		case "category":
+			project.Category = val
+		case "stack":
+			for _, tech := range strings.Split(val, ",") {
+				if t := strings.TrimSpace(tech); t != "" {
+					project.Stack = append(project.Stack, t)
+				}
+			}
+		case "summary":
+			project.Summary = val
+		case "status":
+			project.Status = val
+		case "prototype":
+			project.Prototype = val == "true"
 		case "image":
 			project.Image = val
 		case "code":
@@ -191,6 +207,12 @@ func parseProject(slug, raw string) model.Project {
 		case "featured":
 			project.Featured = val == "true"
 		}
+	}
+	if project.Summary == "" {
+		project.Summary = project.Description
+	}
+	if project.Category == "" {
+		project.Category = "Other"
 	}
 	return project
 }

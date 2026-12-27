@@ -29,6 +29,14 @@ func Build(cfg Config) error {
 		return fmt.Errorf("reading projects: %w", err)
 	}
 
+	// Put featured work first, then the other public demos. Keep file order within groups.
+	sort.SliceStable(projects, func(i, j int) bool {
+		if projects[i].Featured != projects[j].Featured {
+			return projects[i].Featured
+		}
+		return !projects[i].Featured && projects[i].LiveDemo() && !projects[j].LiveDemo()
+	})
+
 	// Sort posts newest-first
 	sort.Slice(posts, func(i, j int) bool {
 		return posts[i].DateParsed.After(posts[j].DateParsed)
@@ -108,7 +116,7 @@ func Build(cfg Config) error {
 	if err := r.RenderSearch(); err != nil {
 		return fmt.Errorf("rendering search: %w", err)
 	}
-	if err := r.GenerateSearchJSON(posts); err != nil {
+	if err := r.GenerateSearchJSON(posts, projects); err != nil {
 		return fmt.Errorf("generating search.json: %w", err)
 	}
 	if err := r.GenerateRSS(posts); err != nil {

@@ -13,6 +13,7 @@
     {{template "nav-inner" .}}
 
     <main class="max-w-5xl mx-auto px-10 py-16">
+        <h1 class="mb-8">Blog</h1>
         {{if .Posts}}
 
         <!-- Topic filters -->
@@ -97,6 +98,7 @@
         }
 
         function applyStyle(btn, isActive) {
+            btn.setAttribute('aria-pressed', isActive);
             btn.classList.remove('filter-pill-active', 'filter-pill-inactive');
             btn.classList.add(isActive ? 'filter-pill-active' : 'filter-pill-inactive');
         }
