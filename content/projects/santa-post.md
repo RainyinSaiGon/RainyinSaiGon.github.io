@@ -1,11 +1,11 @@
-title: ---
+title: Santa Post
 summary: Organize a Secret Santa exchange in English or Vietnamese without revealing the draw.
 category: Consumer
 stack: React, Node.js, Postgres
 image: /images/projects/santa-post.webp
 code:
 demo: https://secretsanta-vn.vercel.app/
-featured: false
+featured: true
 ---
 ## Drawing names privately
 

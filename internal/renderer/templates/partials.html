@@ -3,9 +3,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="alternate" type="application/rss+xml" title="RainyinSaiGon RSS" href="/rss.xml">
 <link rel="icon" href="/rain.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/tailwind.css?v=3">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/portfolio.css">
+<link rel="stylesheet" href="{{assetURL "style.css"}}">
+<link rel="stylesheet" href="{{assetURL "portfolio.css"}}">
 <script>
   let preferredTheme;
   try { preferredTheme = localStorage.getItem('theme'); } catch {}
@@ -13,7 +14,7 @@
     document.documentElement.classList.add('dark');
   }
 </script>
-<script defer src="/portfolio.js"></script>
+<script defer src="{{assetURL "portfolio.js"}}"></script>
 {{end}}
 
 {{define "nav-inner"}}
@@ -52,13 +53,13 @@
 {{define "project-card"}}
 <article class="project-card" data-category="{{.Category}}" data-stack="{{range .Stack}}{{.}} {{end}}" {{if .LiveDemo}}data-live{{end}}>
     <div class="project-cover">
-        {{if .Image}}<img src="{{.Image}}" alt="" width="800" height="450" loading="lazy">{{end}}
+        {{if .Image}}<img src="{{or .Thumbnail .Image}}" alt="" width="800" height="450" loading="lazy">{{end}}
     </div>
     <div class="card-copy">
         <div class="metadata">
             <span>{{.Category}}</span>
             {{if .Status}}<span>{{.Status}}</span>{{end}}
-            {{if .DemoURL}}<a href="{{.DemoURL}}" target="_blank" rel="noopener" aria-label="{{if .Prototype}}View prototype{{else}}Try demo{{end}} for {{.Title}}">{{if .Prototype}}Prototype{{else}}Live demo{{end}} {{template "external"}}</a>{{end}}
+            {{if .DemoURL}}<a href="{{.DemoURL}}" target="_blank" rel="noopener" aria-label="{{if .Prototype}}Prototype{{else}}Live demo{{end}} for {{.Title}}">{{if .Prototype}}Prototype{{else}}Live demo{{end}} {{template "external"}}</a>{{end}}
         </div>
         <h2><a href="{{.URLPath}}">{{.Title}} <span aria-hidden="true">{{template "external"}}</span></a></h2>
         <p>{{.Summary}}</p>

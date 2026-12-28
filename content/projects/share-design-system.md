@@ -1,4 +1,4 @@
-title: ---
+title: Share Design System
 summary: Build dashboards and websites with three visual styles and two color modes.
 category: Work tools
 stack: React, TypeScript, Design tokens, Storybook
