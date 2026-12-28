@@ -41,6 +41,9 @@ type Series struct {
 
 // Project represents a portfolio project parsed from a markdown file.
 type Project struct {
+	Thumbnail   string
+	ImageAlt    string
+	Screens     []Screen
 	Title       string
 	Slug        string
 	Category    string
@@ -54,6 +57,11 @@ type Project struct {
 	CodeURL     string
 	DemoURL     string
 	Featured    bool
+}
+
+type Screen struct {
+	Image   string
+	Caption string
 }
 
 func (p Project) LiveDemo() bool {

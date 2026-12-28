@@ -200,6 +200,16 @@ func parseProject(slug, raw string) model.Project {
 			project.Prototype = val == "true"
 		case "image":
 			project.Image = val
+		case "thumbnail":
+			project.Thumbnail = val
+		case "alt":
+			project.ImageAlt = val
+		case "screen":
+			path, caption, ok := strings.Cut(val, "|")
+			path, caption = strings.TrimSpace(path), strings.TrimSpace(caption)
+			if ok && path != "" && caption != "" {
+				project.Screens = append(project.Screens, model.Screen{Image: path, Caption: caption})
+			}
 		case "code":
 			project.CodeURL = val
 		case "demo":

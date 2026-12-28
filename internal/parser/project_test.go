@@ -23,3 +23,22 @@ func TestLegacyProject(t *testing.T) {
 		t.Fatalf("legacy project: %+v", p)
 	}
 }
+
+func TestProjectScreens(t *testing.T) {
+	p := parseProject("sample", "title: Sample\nthumbnail: /card.webp\nalt: Overview\nscreen: /a.webp | First\nscreen: incomplete\nscreen: /b.webp | Second\n---\n## Details")
+	if p.Thumbnail != "/card.webp" || p.ImageAlt != "Overview" || len(p.Screens) != 2 || p.Screens[0].Image != "/a.webp" || p.Screens[1].Caption != "Second" {
+		t.Fatalf("unexpected project previews: %+v", p)
+	}
+}
+
+func TestPortfolioTitles(t *testing.T) {
+	projects, err := ReadProjects("../../content/projects")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range projects {
+		if p.Title == "" || p.Title == "---" {
+			t.Errorf("%s has no display title", p.Slug)
+		}
+	}
+}

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     {{template "head" .}}
+    <link rel="canonical" href="https://rainyinsaigon.github.io/works/">
     <title>Projects — RainyinSaiGon</title>
     <meta name="description" content="Software projects by Đinh Đại Vũ, from mobile apps to data platforms.">
     <meta property="og:title" content="Projects — RainyinSaiGon">
@@ -39,6 +40,10 @@
 <html lang="en">
 <head>
     {{template "head" .}}
+    <link rel="canonical" href="https://rainyinsaigon.github.io{{.URLPath}}">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="{{.Summary}}">
+    {{if .ImageAlt}}<meta property="og:image:alt" content="{{.ImageAlt}}">{{end}}
     <title>{{.Title}} — RainyinSaiGon</title>
     <meta name="description" content="{{.Summary}}">
     <meta property="og:title" content="{{.Title}}">
@@ -62,9 +67,19 @@
                 </div>
                 {{end}}
             </div>
-            {{if .Image}}<a class="detail-image" href="{{.Image}}" aria-label="Open full-size preview of {{.Title}}"><img src="{{.Image}}" alt="{{.Title}} preview"></a>{{end}}
+            {{if .Image}}<a class="detail-image" href="{{.Image}}"><img src="{{.Image}}" fetchpriority="high" alt="Open full-size preview of {{.Title}}{{if .ImageAlt}}. {{.ImageAlt}}{{end}}"></a>{{end}}
         </div>
         {{if .Content}}<div class="story">{{.Content}}</div>{{end}}
+        {{if .Screens}}
+        <section class="screens" aria-label="Product screenshots">
+            {{range .Screens}}
+            <figure>
+                <a class="detail-image" href="{{.Image}}"><img loading="lazy" decoding="async" src="{{.Image}}" alt="Open full-size screenshot. {{.Caption}}"></a>
+                <figcaption>{{.Caption}}</figcaption>
+            </figure>
+            {{end}}
+        </section>
+        {{end}}
     </main>
     {{template "footer" .}}
 </body>

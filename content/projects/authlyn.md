@@ -1,17 +1,21 @@
 title: Authlyn
-summary: Review an app’s requested permissions before granting account access.
+summary: Sign in with OpenID Connect, review permissions and trace account activity.
 category: Data & security
 stack: Spring Boot, React, PostgreSQL, Redis
 status: In progress
-image: /images/projects/authlyn.webp
+image: /images/projects/authlyn-overview.webp
 code: https://github.com/RainyinSaiGon/Authlyn
 demo:
-featured: false
+featured: true
+thumbnail: /images/projects/authlyn-card.webp
+alt: Authlyn sign-in platform homepage with a quickstart link and fingerprint illustration.
+screen: /images/projects/authlyn-consent.webp | The consent screen separates permissions already granted from new requests.
+screen: /images/projects/authlyn-admin.webp | The admin overview pairs sign-in trends with recent account activity.
 ---
-## Consent and access
+## Before granting access
 
-The consent screen identifies the requesting app and the signed-in account. It lists the requested permissions and identifies which ones the user already granted.
+When an app requests access, Authlyn shows which account is signed in, what the app wants to read and which permissions it already has. The user can allow or deny the request.
 
-## Development status
+## After sign-in
 
-OpenID Connect sign-in, two-step verification, scoped API keys, signed webhooks and an admin audit log are part of the platform. Development is ongoing and the service is not hosted yet.
+Users can enable two-step verification and revoke sessions. Administrators can investigate activity in the audit log. The Spring Boot service also supports scoped API keys and signed webhooks.

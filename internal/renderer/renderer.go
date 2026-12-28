@@ -1,6 +1,7 @@
 package renderer
 
 import (
+	"crypto/sha256"
 	"embed"
 	"encoding/json"
 	"encoding/xml"
@@ -24,6 +25,16 @@ var templateFS embed.FS
 //go:embed static
 var staticFS embed.FS
 
+// assetURL changes the browser cache key whenever an embedded asset changes.
+func assetURL(name string) (string, error) {
+	data, err := staticFS.ReadFile("static/" + name)
+	if err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(data)
+	return fmt.Sprintf("/%s?v=%x", name, sum[:8]), nil
+}
+
 // Renderer renders HTML pages using embedded templates.
 type Renderer struct {
 	outputDir string
@@ -33,7 +44,8 @@ type Renderer struct {
 // New creates a Renderer that writes pages to outputDir.
 // Templates are parsed from the embedded templates/ directory.
 func New(outputDir string) (*Renderer, error) {
-	tmpl, err := template.ParseFS(templateFS, "templates/*.html")
+	tmpl, err := template.New("").Funcs(template.FuncMap{"assetURL": assetURL}).
+		ParseFS(templateFS, "templates/*.html")
 	if err != nil {
 		return nil, err
 	}
@@ -71,14 +83,14 @@ func (r *Renderer) CopyStaticFiles() error {
 
 // RenderHome renders the site home page.
 func (r *Renderer) RenderHome(posts []model.Post, projects []model.Project) error {
-	// Limit to 4 recent posts and 3 featured projects on the home page
+	// Limit to 4 recent posts and 6 featured projects on the home page
 	recent := posts
 	if len(recent) > 4 {
 		recent = recent[:4]
 	}
-	featured := make([]model.Project, 0, 3)
+	featured := make([]model.Project, 0, 6)
 	for _, p := range projects {
-		if p.Featured && len(featured) < 3 {
+		if p.Featured && len(featured) < cap(featured) {
 			featured = append(featured, p)
 		}
 	}
